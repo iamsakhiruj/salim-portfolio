@@ -17,9 +17,9 @@ export const AuditRequests: CollectionConfig = {
   defaultSort: '-createdAt',
   hooks: {
     beforeValidate: [
-      ({ data, req, operation }) => {
-        // Public submissions can't set internal fields.
-        if (operation === 'create' && !req.user && data) {
+      ({ data, req, operation, context }) => {
+        // Public submissions can't set internal fields (the site's own chat agent passes context.trusted).
+        if (operation === 'create' && !req.user && !context?.trusted && data) {
           data.status = 'new'
           delete data.notes
         }

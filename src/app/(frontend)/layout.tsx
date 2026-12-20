@@ -4,6 +4,7 @@ import Link from 'next/link'
 import React from 'react'
 
 import { Background } from '@/components/site/Background'
+import { ChatAgent } from '@/components/site/ChatAgent'
 import { FloatingWhatsApp } from '@/components/site/FloatingWhatsApp'
 import { RevealObserver } from '@/components/site/RevealObserver'
 import { getProfile, linkedinURL, siteURL, whatsappURL } from '@/lib/payload'
@@ -29,6 +30,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const profile = await getProfile()
   const wa = whatsappURL(profile.whatsapp)
   const linkedin = linkedinURL(profile.linkedin)
+  const chatEnabled = Boolean(process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN)
 
   return (
     <html lang="en" className={`${jakarta.variable} ${inter.variable} ${mono.variable}`}>
@@ -74,6 +76,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </div>
         </footer>
         {wa && <FloatingWhatsApp href={wa} />}
+        {chatEnabled && <ChatAgent ownerName={profile.name.split(' ').pop() ?? profile.name} whatsappHref={wa} />}
         <RevealObserver />
       </body>
     </html>
