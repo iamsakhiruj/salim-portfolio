@@ -7,13 +7,13 @@ import { getPayloadClient, getProfile } from '@/lib/payload'
  *
  * Env vars (Vercel → Settings → Environment Variables):
  *   AI_GATEWAY_API_KEY  Vercel AI Gateway key (on Vercel, the project's OIDC token works too)
- *   AI_CHAT_MODEL       optional, default anthropic/claude-opus-5.5
+ *   AI_CHAT_MODEL       optional, default anthropic/claude-haiku-5.5
  *   CALLMEBOT_PHONE     your WhatsApp number with country code, e.g. +60123456789
  *   CALLMEBOT_APIKEY    the key CallMeBot sent you on WhatsApp
  */
 
 const GATEWAY_URL = 'https://ai-gateway.vercel.sh/v1/messages'
-const MODEL = process.env.AI_CHAT_MODEL || 'anthropic/claude-opus-5.5'
+const MODEL = process.env.AI_CHAT_MODEL || 'anthropic/claude-haiku-5.5'
 
 /** API key, else the Vercel project's OIDC token (sent per request on Vercel, or in env during local dev). */
 export const gatewayKey = (req?: Request) =>
