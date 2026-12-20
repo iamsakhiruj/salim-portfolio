@@ -23,7 +23,8 @@ function validHistory(value: unknown): value is ChatMessage[] {
 }
 
 export async function POST(req: Request) {
-  if (!gatewayKey()) return fail(503, 'Chat is not set up yet.')
+  const key = gatewayKey(req)
+  if (!key) return fail(503, 'Chat is not set up yet.')
 
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
   if (rateLimited(`chat:${ip}`, 30, 10 * 60 * 1000)) return fail(429, 'Too many messages. Please wait a few minutes.')
@@ -44,7 +45,7 @@ export async function POST(req: Request) {
   if (last.content.length > MAX_USER_CHARS) return fail(400, `Please keep messages under ${MAX_USER_CHARS} characters.`)
 
   try {
-    const { added, reply, leadSaved } = await runTurn(messages, ip)
+    const { added, reply, leadSaved } = await runTurn(messages, ip, key)
     return NextResponse.json({ added, reply, leadSaved })
   } catch (e) {
     console.error('[chat]', e)

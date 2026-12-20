@@ -30,7 +30,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const profile = await getProfile()
   const wa = whatsappURL(profile.whatsapp)
   const linkedin = linkedinURL(profile.linkedin)
-  const chatEnabled = Boolean(process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN)
+  // On Vercel the AI Gateway also accepts the project's own OIDC token, so the chat works there without a key.
+  const chatEnabled = Boolean(process.env.AI_GATEWAY_API_KEY || process.env.VERCEL || process.env.VERCEL_OIDC_TOKEN)
 
   return (
     <html lang="en" className={`${jakarta.variable} ${inter.variable} ${mono.variable}`}>

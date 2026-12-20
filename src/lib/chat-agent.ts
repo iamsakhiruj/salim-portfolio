@@ -15,7 +15,9 @@ import { getPayloadClient, getProfile } from '@/lib/payload'
 const GATEWAY_URL = 'https://ai-gateway.vercel.sh/v1/messages'
 const MODEL = process.env.AI_CHAT_MODEL || 'anthropic/claude-opus-5.5'
 
-export const gatewayKey = () => process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN || ''
+/** API key, else the Vercel project's OIDC token (sent per request on Vercel, or in env during local dev). */
+export const gatewayKey = (req?: Request) =>
+  process.env.AI_GATEWAY_API_KEY || req?.headers.get('x-vercel-oidc-token') || process.env.VERCEL_OIDC_TOKEN || ''
 
 // ---------- Types (Anthropic Messages API shapes) ----------
 
@@ -245,12 +247,12 @@ export function rateLimited(key: string, limit: number, windowMs: number) {
 
 // ---------- The agent turn ----------
 
-async function callModel(messages: ChatMessage[]): Promise<ApiResponse> {
+async function callModel(messages: ChatMessage[], key: string): Promise<ApiResponse> {
   const res = await fetch(GATEWAY_URL, {
     method: 'POST',
     headers: {
       'content-type': 'application/json',
-      authorization: `Bearer ${gatewayKey()}`,
+      authorization: `Bearer ${key}`,
       'anthropic-version': '2023-06-01',
     },
     body: JSON.stringify({
@@ -272,12 +274,12 @@ async function callModel(messages: ChatMessage[]): Promise<ApiResponse> {
  * Runs one visitor turn. `history` ends with the visitor's new message.
  * Returns the messages to append (kept verbatim, thinking blocks included) and the reply to show.
  */
-export async function runTurn(history: ChatMessage[], ip: string) {
+export async function runTurn(history: ChatMessage[], ip: string, key: string) {
   const added: ChatMessage[] = []
   let leadSaved = false
 
   for (let step = 0; step < 4; step++) {
-    const response = await callModel([...history, ...added])
+    const response = await callModel([...history, ...added], key)
 
     if (response.stop_reason === 'refusal') {
       return { added: [], reply: "Sorry, I can't help with that here. Ask me about SEO, tracking, ads or the free audit.", leadSaved }
