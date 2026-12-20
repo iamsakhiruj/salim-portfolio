@@ -40,6 +40,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             salim.
           </Link>
           <div className="links">
+            <Link href="/#systems">Systems</Link>
             <Link href="/#services">Services</Link>
             <Link href="/#check">Health check</Link>
             <Link href="/case-studies">Work</Link>

@@ -94,7 +94,7 @@ export function Globe() {
 
       const g = ctx.createRadialGradient(cx, cy, R * 0.7, cx, cy, R * 1.35)
       g.addColorStop(0, 'rgba(139,92,246,0)')
-      g.addColorStop(0.55, 'rgba(139,92,246,.18)')
+      g.addColorStop(0.55, 'rgba(109,74,255,.12)')
       g.addColorStop(1, 'rgba(34,211,238,0)')
       ctx.fillStyle = g
       ctx.beginPath()
@@ -122,7 +122,7 @@ export function Globe() {
           z: Math.sin(a),
         }
       })
-      ctx.strokeStyle = 'rgba(255,255,255,.08)'
+      ctx.strokeStyle = 'rgba(15,23,42,.12)'
       ctx.lineWidth = 1
       ORBITS.forEach((o) => {
         ctx.beginPath()
@@ -135,18 +135,21 @@ export function Globe() {
         const w = ctx.measureText(s.label).width + 24
         const h = Math.max(22, S * 0.042)
         const x = Math.max(w / 2 + 2, Math.min(S - w / 2 - 2, s.x))
-        ctx.fillStyle = 'rgba(10,12,28,.92)'
+        ctx.fillStyle = 'rgba(255,255,255,.96)'
+        ctx.shadowColor = 'rgba(15,23,42,.12)'
+        ctx.shadowBlur = 10
         ctx.strokeStyle = s.c
         ctx.lineWidth = 1.2
         ctx.beginPath()
         ctx.roundRect(x - w / 2, s.y - h / 2, w, h, h / 2)
         ctx.fill()
+        ctx.shadowBlur = 0
         ctx.stroke()
         ctx.fillStyle = s.c
         ctx.beginPath()
         ctx.arc(x - w / 2 + 11, s.y, 3, 0, 7)
         ctx.fill()
-        ctx.fillStyle = '#eef0fb'
+        ctx.fillStyle = '#0b0f19'
         ctx.fillText(s.label, x - w / 2 + 18, s.y + h * 0.17)
         ctx.globalAlpha = 1
       }

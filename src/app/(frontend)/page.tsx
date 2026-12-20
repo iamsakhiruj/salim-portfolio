@@ -5,6 +5,8 @@ import { AuditForm } from '@/components/site/AuditForm'
 import { Globe } from '@/components/site/Globe'
 import { HealthCheck } from '@/components/site/HealthCheck'
 import { Journey } from '@/components/site/Journey'
+import { SystemsLab } from '@/components/site/SystemsLab'
+import { credentials, stack, tracks } from '@/content/blueprint'
 import {
   getPayloadClient,
   getProfile,
@@ -37,7 +39,7 @@ function PostCard({ post, feature }: { post: Post; feature?: boolean }) {
             ? { backgroundImage: `url(${cover.url})`, backgroundSize: 'cover', backgroundPosition: 'center' }
             : {
                 background:
-                  'radial-gradient(400px 220px at 80% 20%, rgba(139,92,246,.35), transparent 70%), radial-gradient(300px 200px at 10% 100%, rgba(52,245,197,.18), transparent 70%), #0a0d1d',
+                  'radial-gradient(400px 220px at 80% 20%, rgba(109,74,255,.16), transparent 70%), radial-gradient(300px 200px at 10% 100%, rgba(13,148,136,.12), transparent 70%), #f3f1ec',
               }
         }
       >
@@ -93,7 +95,7 @@ export default async function HomePage() {
         <div>
           <div className="kicker">
             <span className="blink" />
-            Growth engineer{profile.location && ` · ${profile.location.split(',')[0]}`}
+            AI &amp; marketing automation architect{profile.location && ` · ${profile.location.split(',')[0]}`} · remote worldwide
           </div>
           <h1>
             <span className="line">
@@ -111,9 +113,14 @@ export default async function HomePage() {
             <a href="#audit" className="btn btn-glow">
               Get a free tracking audit →
             </a>
-            <a href="#services" className="btn btn-line">
-              See services
+            <a href="#systems" className="btn btn-line">
+              See what I&apos;ve built
             </a>
+          </div>
+          <div className="creds">
+            {credentials.map((c) => (
+              <span key={c}>{c}</span>
+            ))}
           </div>
         </div>
         <div className="globe-wrap">
@@ -215,6 +222,36 @@ export default async function HomePage() {
         </div>
         <Journey />
       </section>
+
+      {/* SYSTEMS LAB */}
+      <section className="wrap" id="systems">
+        <div className="section-head reveal">
+          <div className="kicker">Systems lab</div>
+          <h2>
+            Built in production, <span className="grad">not on slides.</span>
+          </h2>
+          <p className="lead-text">
+            The AI and automation systems I designed and run inside a high-volume medical aesthetic and hair restoration
+            clinic group. Each one replaced manual work or a disconnected SaaS tool.
+          </p>
+        </div>
+        <SystemsLab />
+        <p className="lab-privacy reveal">
+          <span aria-hidden="true">🔒</span> Patient data stays in private systems with access control. Public demos use
+          dummy data, designed with Malaysia&apos;s PDPA, GDPR and HIPAA principles in mind.
+        </p>
+      </section>
+
+      {/* STACK */}
+      <div className="stack-strip" aria-label="Tech stack">
+        <div className="stack-track">
+          {[...stack, ...stack].map((item, i) => (
+            <span key={`${item}-${i}`} aria-hidden={i >= stack.length ? true : undefined}>
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
 
       {/* PROOF */}
       {testimonials.docs.length > 0 && (
@@ -332,6 +369,61 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      {/* TWO TRACKS */}
+      <section className="wrap" id="work-with-me">
+        <div className="section-head reveal">
+          <div className="kicker">Work with me</div>
+          <h2>
+            Two ways <span className="grad">in.</span>
+          </h2>
+        </div>
+        <div className="tracks">
+          <div className="track clinics reveal">
+            <div className="kicker">{tracks.clinics.kicker}</div>
+            <h3>{tracks.clinics.title}</h3>
+            <p>{tracks.clinics.text}</p>
+            <ul>
+              {tracks.clinics.points.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+            <a href="#audit" className="btn btn-glow">
+              Get the free audit →
+            </a>
+          </div>
+          <div className="track remote reveal">
+            <div className="kicker">{tracks.remote.kicker}</div>
+            <h3>{tracks.remote.title}</h3>
+            <p>{tracks.remote.text}</p>
+            <ul>
+              {tracks.remote.points.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+            <div className="row">
+              {profile.bookingUrl && (
+                <a href={profile.bookingUrl} className="btn btn-glow" target="_blank" rel="noopener noreferrer">
+                  Book a call →
+                </a>
+              )}
+              {linkedin && (
+                <a href={linkedin} className="btn btn-line" target="_blank" rel="noopener noreferrer">
+                  LinkedIn
+                </a>
+              )}
+              {profile.email && (
+                <a href={`mailto:${profile.email}`} className="btn btn-line">
+                  Email me
+                </a>
+              )}
+              <Link href="/resume" className="btn btn-line">
+                Resume
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* AUDIT */}
       <section className="wrap audit" id="audit">

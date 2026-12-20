@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 
-/** Fixed starfield with parallax on scroll, plus a soft glow that follows the cursor. */
+/** Fixed dot field (subtle ink dots on the light theme) with parallax on scroll, plus a soft glow that follows the cursor. */
 export function Background() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const glowRef = useRef<HTMLDivElement>(null)
@@ -36,7 +36,7 @@ export function Background() {
       for (const s of stars) {
         const y = (((s.y - scrollY * s.z * 0.15) % H) + H) % H
         const a = 0.25 + s.z * 0.55 * (0.6 + 0.4 * Math.sin(time / 900 + s.t))
-        ctx.fillStyle = `rgba(220,225,255,${a})`
+        ctx.fillStyle = `rgba(30,41,59,${a * 0.22})`
         ctx.fillRect(s.x, y, s.z * 1.6 + 0.3, s.z * 1.6 + 0.3)
       }
       if (!reduce) raf = requestAnimationFrame(draw)
