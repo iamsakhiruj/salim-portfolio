@@ -27,6 +27,7 @@ export function ChatAgent({ ownerName, whatsappHref }: { ownerName: string; what
   const [open, setOpen] = useState(false)
   const [history, setHistory] = useState<ApiMessage[]>([])
   const [extra, setExtra] = useState<Bubble | null>(null)
+  const [failed, setFailed] = useState<string | null>(null)
   const [input, setInput] = useState('')
   const [busy, setBusy] = useState(false)
   const [unavailable, setUnavailable] = useState(false)
@@ -62,6 +63,7 @@ export function ChatAgent({ ownerName, whatsappHref }: { ownerName: string; what
     if (!msg || busy) return
     setInput('')
     setExtra(null)
+    setFailed(null)
     const outgoing: ApiMessage[] = [...history, { role: 'user', content: msg }]
     setHistory(outgoing)
     setBusy(true)
@@ -75,7 +77,7 @@ export function ChatAgent({ ownerName, whatsappHref }: { ownerName: string; what
       if (!res.ok) {
         if (res.status === 503) setUnavailable(true)
         setHistory(history)
-        setInput(msg)
+        setFailed(msg)
         setExtra({ from: 'ai', text: data.error || 'Something went wrong. Please try again.' })
         return
       }
@@ -86,7 +88,7 @@ export function ChatAgent({ ownerName, whatsappHref }: { ownerName: string; what
       }
     } catch {
       setHistory(history)
-      setInput(msg)
+      setFailed(msg)
       setExtra({ from: 'ai', text: 'Connection problem. Please try again.' })
     } finally {
       setBusy(false)
@@ -96,10 +98,11 @@ export function ChatAgent({ ownerName, whatsappHref }: { ownerName: string; what
   function reset() {
     setHistory([])
     setExtra(null)
+    setFailed(null)
     sessionStorage.removeItem(STORE)
   }
 
-  const bubbles = [greeting(ownerName), ...toBubbles(history), ...(extra ? [extra] : [])]
+  const bubbles = [greeting(ownerName), ...toBubbles(history)]
 
   return (
     <div className={`chat${open ? ' open' : ''}`}>
@@ -133,6 +136,18 @@ export function ChatAgent({ ownerName, whatsappHref }: { ownerName: string; what
                 {b.text}
               </p>
             ))}
+            {failed && (
+              <div className="msg-failed">
+                <p className="msg me">{failed}</p>
+                <span>
+                  Not sent ·{' '}
+                  <button type="button" onClick={() => send(failed)} disabled={busy}>
+                    Retry
+                  </button>
+                </span>
+              </div>
+            )}
+            {extra && <p className="msg ai error">{extra.text}</p>}
             {busy && (
               <p className="msg ai typing" aria-label="Assistant is typing">
                 <span />

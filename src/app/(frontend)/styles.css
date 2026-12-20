@@ -591,3 +591,9 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   .chat-launch { width: 50px; padding: 0; justify-content: center; }
   .chat-panel { width: calc(100vw - 24px); height: calc(100vh - 170px); }
 }
+
+.msg-failed { align-self: flex-end; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; max-width: 85%; }
+.msg-failed .msg { max-width: 100%; opacity: .55; }
+.msg-failed span { font-size: 11.5px; color: #dc2626; }
+.msg-failed button { border: 0; background: none; padding: 0; color: #dc2626; font: 700 11.5px var(--body); text-decoration: underline; cursor: pointer; }
+.msg.ai.error { border-color: rgba(220,38,38,.25); background: rgba(220,38,38,.04); }
