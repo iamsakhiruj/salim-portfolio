@@ -101,10 +101,10 @@ export const credentials: string[] = [
 
 export const tracks = {
   clinics: {
-    kicker: 'For clinics & service businesses',
+    kicker: 'For clinics & any business website',
     title: 'Fix the leak, or build the whole engine.',
-    text: 'Malaysia, the Philippines, Indonesia and beyond. Start with a free tracking audit and a ranked list of fixes.',
-    points: ['Tracking and attribution check', 'Lead routing and booking flow', 'Written report in 48 hours'],
+    text: 'Clinics, hotels, shops and service businesses. Start with a free SEO and tracking audit and a ranked list of fixes.',
+    points: ['Free SEO health and ranking check', 'Tracking and attribution check', 'Written report in 48 hours'],
   },
   remote: {
     kicker: 'For US, UK & global teams',

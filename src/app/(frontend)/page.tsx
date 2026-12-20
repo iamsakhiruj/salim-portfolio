@@ -111,7 +111,7 @@ export default async function HomePage() {
           {profile.tagline && <p>{profile.tagline}</p>}
           <div className="row">
             <a href="#audit" className="btn btn-glow">
-              Get a free tracking audit →
+              Get a free SEO &amp; tracking audit →
             </a>
             <a href="#systems" className="btn btn-line">
               See what I&apos;ve built
@@ -389,7 +389,7 @@ export default async function HomePage() {
               ))}
             </ul>
             <a href="#audit" className="btn btn-glow">
-              Get the free audit →
+              Get a free SEO &amp; tracking audit →
             </a>
           </div>
           <div className="track remote reveal">
@@ -434,30 +434,39 @@ export default async function HomePage() {
             Free · no obligation
           </div>
           <h2>
-            Get a free <span className="grad">tracking audit.</span>
+            Get a free <span className="grad">SEO &amp; tracking audit.</span>
           </h2>
-          <p className="lead-text">I&apos;ll check your setup and show you exactly where leads and ad budget are leaking.</p>
+          <p className="lead-text">
+            For any business website, not just clinics. I&apos;ll check how you show up on Google and whether your ads see
+            every lead, then send you the fixes.
+          </p>
           <ul className="gets">
             <li>
               <span className="n">1</span>
               <span>
-                <b>GTM, Meta Pixel &amp; TikTok Pixel</b>: is every event firing correctly?
+                <b>SEO health check</b>: technical errors, page speed, on-page and local SEO, and where you rank today.
               </span>
             </li>
             <li>
               <span className="n">2</span>
               <span>
-                <b>Conversions API</b>: are you losing iOS conversions?
+                <b>GTM, Meta Pixel &amp; TikTok Pixel</b>: is every event firing correctly?
               </span>
             </li>
             <li>
               <span className="n">3</span>
               <span>
-                <b>WhatsApp leads</b>: can you trace each one back to its ad?
+                <b>Conversions API</b>: are you losing iOS conversions?
               </span>
             </li>
             <li>
               <span className="n">4</span>
+              <span>
+                <b>WhatsApp leads</b>: can you trace each one back to its ad?
+              </span>
+            </li>
+            <li>
+              <span className="n">5</span>
               <span>
                 <b>A written report in 48 hours</b> with the top fixes, ranked.
               </span>

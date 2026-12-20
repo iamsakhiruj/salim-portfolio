@@ -6,6 +6,17 @@ import { HEALTH_SCORE_EVENT } from './HealthCheck'
 
 const SPEND = ['Under RM5,000', 'RM5,000 – 20,000', 'RM20,000 – 50,000', 'RM50,000+', 'Not running ads yet']
 const CHANNELS = ['Meta', 'Google', 'TikTok', 'WhatsApp']
+const AUDITS = [
+  { value: 'seo', label: 'SEO audit' },
+  { value: 'tracking', label: 'Tracking audit' },
+  { value: 'both', label: 'Both' },
+] as const
+type AuditType = (typeof AUDITS)[number]['value']
+const AUDIT_TAG: Record<AuditType, string[]> = {
+  seo: ['Audit: SEO'],
+  tracking: ['Audit: Tracking'],
+  both: ['Audit: SEO', 'Audit: Tracking'],
+}
 
 type Props = { bookingUrl?: string | null; whatsappUrl?: string | null }
 
@@ -14,6 +25,8 @@ export function AuditForm({ bookingUrl, whatsappUrl }: Props) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
   const [invalid, setInvalid] = useState<string[]>([])
   const [firstName, setFirstName] = useState('')
+  const [audit, setAudit] = useState<AuditType>('both')
+  const wantsTracking = audit !== 'seo'
 
   useEffect(() => {
     const onScore = (e: Event) => setScore((e as CustomEvent<number>).detail)
@@ -41,8 +54,9 @@ export function AuditForm({ bookingUrl, whatsappUrl }: Props) {
           name: value('name'),
           whatsapp: value('whatsapp'),
           website: value('website'),
-          adSpend: value('adSpend'),
-          channels: form.getAll('channels').map(String),
+          adSpend: wantsTracking ? value('adSpend') : undefined,
+          // The audit type is stored as tags next to the ad channels, so no database change is needed.
+          channels: [...AUDIT_TAG[audit], ...(wantsTracking ? form.getAll('channels').map(String) : [])],
           healthScore: score ?? undefined,
         }),
       })
@@ -60,7 +74,10 @@ export function AuditForm({ bookingUrl, whatsappUrl }: Props) {
         <div className="done">
           <div className="tick">✓</div>
           <h3>Thanks{firstName ? `, ${firstName}` : ''}!</h3>
-          <p className="hint">Your audit request is in. I&apos;ll message you on WhatsApp within 48 hours.</p>
+          <p className="hint">
+            Your free {audit === 'seo' ? 'SEO' : audit === 'tracking' ? 'tracking' : 'SEO and tracking'} audit request is in.
+            I&apos;ll message you on WhatsApp within 48 hours.
+          </p>
         </div>
       </div>
     )
@@ -70,8 +87,19 @@ export function AuditForm({ bookingUrl, whatsappUrl }: Props) {
 
   return (
     <form className="form reveal" onSubmit={submit} noValidate>
-      <h3>Request your audit</h3>
-      <p className="hint">Takes 30 seconds. I reply on WhatsApp.</p>
+      <h3>Request your free audit</h3>
+      <p className="hint">Any business website. Takes 30 seconds. I reply on WhatsApp.</p>
+      <div className="field">
+        <label>WHAT SHOULD I AUDIT?</label>
+        <div className="pills" role="radiogroup">
+          {AUDITS.map((a) => (
+            <label key={a.value}>
+              <input type="radio" name="audit" value={a.value} checked={audit === a.value} onChange={() => setAudit(a.value)} />
+              <span>{a.label}</span>
+            </label>
+          ))}
+        </div>
+      </div>
       <div className="two">
         <div className="field">
           <label htmlFor="f-name">NAME</label>
@@ -86,6 +114,8 @@ export function AuditForm({ bookingUrl, whatsappUrl }: Props) {
         <label htmlFor="f-site">WEBSITE</label>
         <input id="f-site" name="website" autoComplete="url" placeholder="yourbusiness.com" maxLength={300} style={field('website')} />
       </div>
+      {wantsTracking && (
+        <>
       <div className="field">
         <label htmlFor="f-spend">MONTHLY AD SPEND</label>
         <select id="f-spend" name="adSpend" defaultValue={SPEND[0]}>
@@ -105,6 +135,8 @@ export function AuditForm({ bookingUrl, whatsappUrl }: Props) {
           ))}
         </div>
       </div>
+        </>
+      )}
       <div className="hp" aria-hidden="true">
         <label htmlFor="f-company">Company</label>
         <input id="f-company" name="company" tabIndex={-1} autoComplete="off" />
