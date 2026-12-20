@@ -57,8 +57,8 @@ export function HealthCheck() {
           <svg viewBox="0 0 180 180" aria-hidden="true">
             <defs>
               <linearGradient id="ringGrad" x1="0" x2="1">
-                <stop offset="0" stopColor="#34f5c5" />
-                <stop offset="1" stopColor="#8b5cf6" />
+                <stop offset="0" stopColor="#0d9488" />
+                <stop offset="1" stopColor="#6d4aff" />
               </linearGradient>
             </defs>
             <circle className="bg" cx="90" cy="90" r="80" />
