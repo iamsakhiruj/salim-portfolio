@@ -113,3 +113,57 @@ export const tracks = {
     points: ['MarTech & AI automation leadership', 'Custom system builds for your clients', 'Paid media with engineering depth'],
   },
 }
+
+export const workSteps = [
+  {
+    title: 'Audit',
+    time: '48 hours',
+    text: 'I check your SEO, tracking and lead flow, then send a written report with the fixes ranked by impact.',
+  },
+  {
+    title: 'Plan',
+    time: '1 call',
+    text: 'We agree what to fix or build first, the KPIs that matter and a clear timeline. No long contracts.',
+  },
+  {
+    title: 'Build',
+    time: '1–3 weeks',
+    text: 'I set up the tracking, lead routing, automation and content, and test every step end to end.',
+  },
+  {
+    title: 'Launch & grow',
+    time: 'Monthly',
+    text: 'We go live, then you get an AI-written weekly report and monthly optimisation of ads and SEO.',
+  },
+]
+
+export const faqs = [
+  {
+    q: 'What does the free audit include?',
+    a: 'An SEO health check (technical errors, page speed, on-page and local SEO, current rankings) and a tracking check (Google Tag Manager, Meta and TikTok pixels, Conversions API, WhatsApp lead sources). You get a written report within 48 hours with the top fixes ranked. It is free, with no obligation.',
+  },
+  {
+    q: 'Do you only work with clinics?',
+    a: 'No. Most of my systems were built inside a multi-country clinic group, but I also work with hotels, shops and service businesses. The free SEO audit is open to any business website.',
+  },
+  {
+    q: 'Do you work outside Malaysia?',
+    a: 'Yes. I work across Malaysia, the Philippines and Indonesia today, and I am open to remote roles and projects with US, UK and global teams.',
+  },
+  {
+    q: 'How long does a project take?',
+    a: 'Tracking setup takes 5–7 days and a WhatsApp lead system 2–3 weeks. SEO and the growth partner service run monthly.',
+  },
+  {
+    q: 'What do I need to give you?',
+    a: 'Access to your website, Google Tag Manager, Search Console and ad accounts. I send a short checklist so it takes minutes, and you can remove my access at any time.',
+  },
+  {
+    q: 'How do you handle customer and patient data?',
+    a: 'Real data stays in private systems with access control. Demos use dummy data, and the work follows Malaysia’s PDPA and GDPR principles.',
+  },
+  {
+    q: 'How do we start?',
+    a: 'Request the free audit below, message me on WhatsApp or book a call. I reply within one working day.',
+  },
+]

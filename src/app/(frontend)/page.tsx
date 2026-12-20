@@ -6,7 +6,7 @@ import { Globe } from '@/components/site/Globe'
 import { HealthCheck } from '@/components/site/HealthCheck'
 import { Journey } from '@/components/site/Journey'
 import { SystemsLab } from '@/components/site/SystemsLab'
-import { credentials, stack, tracks } from '@/content/blueprint'
+import { credentials, faqs, stack, tracks, workSteps } from '@/content/blueprint'
 import {
   getPayloadClient,
   getProfile,
@@ -86,9 +86,16 @@ export default async function HomePage() {
     })),
   }
 
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  }
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       {/* HERO */}
       <section className="wrap hero">
@@ -196,6 +203,29 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      {/* HOW I WORK */}
+      <section className="wrap" id="process">
+        <div className="section-head reveal">
+          <div className="kicker">How I work</div>
+          <h2>
+            Four steps, <span className="grad">no guesswork.</span>
+          </h2>
+          <p className="lead-text">From the first audit to monthly growth, you always know what is happening and why.</p>
+        </div>
+        <ol className="process">
+          {workSteps.map((step, i) => (
+            <li key={step.title} className="pstep reveal" style={{ transitionDelay: `${i * 0.1}s` }}>
+              <div className="pstep-top">
+                <span className="pstep-n">{String(i + 1).padStart(2, '0')}</span>
+                <span className="pstep-time">{step.time}</span>
+              </div>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
 
       {/* HEALTH CHECK */}
       <section className="wrap" id="check">
@@ -421,6 +451,27 @@ export default async function HomePage() {
                 Resume
               </Link>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="wrap" id="faq">
+        <div className="faq">
+          <div className="section-head reveal">
+            <div className="kicker">FAQ</div>
+            <h2>
+              Questions, <span className="grad">answered.</span>
+            </h2>
+            <p className="lead-text">Still unsure? Request the free audit below or message me on WhatsApp.</p>
+          </div>
+          <div className="faq-list reveal">
+            {faqs.map((f, i) => (
+              <details key={f.q} className="faq-item" open={i === 0}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
